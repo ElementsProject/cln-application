@@ -1,6 +1,6 @@
 {
   "name": "cln-application",
-  "version": "26.09",
+  "version": "26.12",
   "description": "Core lightning application",
   "private": true,
   "license": "MIT",
