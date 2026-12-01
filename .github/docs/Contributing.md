@@ -1,7 +1,7 @@
 Development Setup
 ------------------
 ### Prerequisites
-- Node.js (v20.19 or higher, or v22.12 or higher)
+- Node.js (v25 recommended; v20.19 or higher, or v22.12 or higher, also work)
 - npm
 - Running instances of bitcoind and core-lightning
 
