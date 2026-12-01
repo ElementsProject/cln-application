@@ -28,11 +28,11 @@ const VolumeGraphTooltip = ({ active, payload, unit }: any) => {
         <hr />
         {forward.out_channel_scid && (
           <>
-            <p>Inbound: {formatCurrency(forward.in_msat, Units.MSATS, unit, false, 0, 'string')}</p>
-            <p>Outbound: {formatCurrency(forward.out_msat, Units.MSATS, unit, false, 0, 'string')}</p>
+            <p>Inbound: {formatCurrency(forward.in_msat, Units.MSATS, unit, false, 8, 'string')}</p>
+            <p>Outbound: {formatCurrency(forward.out_msat, Units.MSATS, unit, false, 8, 'string')}</p>
           </>
         )}
-        <p>Fee: {formatCurrency(forward.fee_msat, Units.MSATS, unit, false, 0, 'string')}</p>
+        <p>Fee: {formatCurrency(forward.fee_msat, Units.MSATS, unit, false, 8, 'string')}</p>
       </div>
     );
   }
@@ -127,7 +127,7 @@ const VolumeGraph = () => {
           transition: 'all 1s ease-out'
         }}
       >
-        {`${isInner ? entry.in_channel_scid : entry.out_channel_scid}: (${formatCurrency(entry.fee_msat, Units.MSATS, uiConfigUnit, false, 0, 'string')})`}
+        {`${isInner ? entry.in_channel_scid : entry.out_channel_scid}: (${formatCurrency(entry.fee_msat, Units.MSATS, uiConfigUnit, false, 8, 'string')})`}
       </text>
     );
   };

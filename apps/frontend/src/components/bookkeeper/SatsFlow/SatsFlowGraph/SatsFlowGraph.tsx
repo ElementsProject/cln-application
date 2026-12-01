@@ -26,15 +26,15 @@ const SatsFlowGraphTooltip = ({ active, payload, label, unit, periods }: any) =>
       <div className='bkpr-tooltip p-3'>
         <p><strong>Period: </strong>{period.period_key}</p>
         <hr />
-        <p>Period Inflow: {formatCurrency(period.inflow_msat, Units.MSATS, unit, false, 0, 'string')}</p>
-        <p>Period Outflow: {formatCurrency(period.outflow_msat, Units.MSATS, unit, false, 0, 'string')}</p>
-        <p>Net Inflow: {formatCurrency(period.inflow_msat - period.outflow_msat, Units.MSATS, unit, false, 0, 'string')}</p>
+        <p>Period Inflow: {formatCurrency(period.inflow_msat, Units.MSATS, unit, false, 8, 'string')}</p>
+        <p>Period Outflow: {formatCurrency(period.outflow_msat, Units.MSATS, unit, false, 8, 'string')}</p>
+        <p>Net Inflow: {formatCurrency(period.inflow_msat - period.outflow_msat, Units.MSATS, unit, false, 8, 'string')}</p>
         <hr />
         {payload.map((entry, index) => {
           if (entry.name !== 'net_inflow_msat') {
             return (
               <p className='ps-4' key={index} style={{ color: entry.color }}>
-                {titleCase(entry.name.replace('_', ' '))}: {formatCurrency(entry?.payload[entry.name], Units.MSATS, unit, false, 0, 'string')}
+                {titleCase(entry.name.replace('_', ' '))}: {formatCurrency(entry?.payload[entry.name], Units.MSATS, unit, false, 8, 'string')}
               </p>
             );
           } else {
@@ -85,7 +85,7 @@ function SatsFlowGraph({ periods }: { periods: SatsFlowPeriod[] }) {
           <XAxis dataKey='name' />
           <YAxis
             tickFormatter={(value) => {
-              const formatted = formatCurrency(value, Units.MSATS, uiConfigUnit, false, 0, 'string');
+              const formatted = formatCurrency(value, Units.MSATS, uiConfigUnit, false, 8, 'string');
               return typeof formatted === 'string' ? formatted : String(formatted);
             }}
           />
