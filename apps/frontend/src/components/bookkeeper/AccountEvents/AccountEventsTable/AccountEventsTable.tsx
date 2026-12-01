@@ -53,7 +53,7 @@ function AccountEventsTable({periods}: {periods: AccountEventsPeriod[]}) {
                         Units.MSATS,
                         uiConfigUnit,
                         false,
-                        0,
+                        8,
                         'string',
                       )
                       : 0
@@ -115,7 +115,7 @@ function AccountEventsTable({periods}: {periods: AccountEventsPeriod[]}) {
                                       Units.MSATS,
                                       uiConfigUnit,
                                       false,
-                                      0,
+                                      8,
                                       'string',
                                     )
                                     : 0
