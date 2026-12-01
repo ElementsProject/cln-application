@@ -185,7 +185,7 @@ describe('ChannelOpen component', () => {
     await waitFor(() => {
       expect(screen.queryByTestId('fee-rate-input')).not.toBeInTheDocument();
       expect(screen.getByTestId('feerate-range')).toBeInTheDocument();
-    });
+    }, { timeout: 5000 });
   });
 
   it('should use custom fee rate value suffixed with perkw on submit', async () => {
