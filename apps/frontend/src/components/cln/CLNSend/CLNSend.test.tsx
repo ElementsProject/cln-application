@@ -1,5 +1,5 @@
 import { fireEvent, screen, waitFor, act } from '@testing-library/react';
-import { APP_ANIMATION_DURATION } from '../../../utilities/constants';
+import { APP_ANIMATION_DURATION, Units } from '../../../utilities/constants';
 import { mockAppStore, mockFetchInvoice } from '../../../utilities/test-utilities/mockData';
 import { spyOnCLNSendPayment, spyOnDecode } from '../../../utilities/test-utilities/mockService';
 import { CLNService } from '../../../services/http.service';
@@ -38,6 +38,9 @@ describe('CLNSend component ', () => {
       const testInvoice = 'lnb12345';
       fireEvent.change(invoiceInput, { target: { value: testInvoice } });
       expect(screen.queryByText('Invalid Invoice')).not.toBeInTheDocument();
+    });
+    await waitFor(() => {
+      expect(screen.getByText('200 SATS')).toBeInTheDocument();
     });
   });
 
@@ -125,5 +128,20 @@ describe('CLNSend component ', () => {
       expect(screen.getByTestId('status-alert-message')).toHaveTextContent(/200 sats instead of 100 sats\. payment not sent/i);
     });
     expect(sendPaymentSpy).not.toHaveBeenCalled();
+  });
+
+  it('should show a fixed invoice amount in the selected display unit', async () => {
+    spyOnDecode();
+    const btcUnitStore = { ...mockAppStore, root: { ...mockAppStore.root, appConfig: { ...mockAppStore.root.appConfig, uiConfig: { ...mockAppStore.root.appConfig.uiConfig, unit: Units.BTC } } } };
+    await renderWithProviders(<CLNSend />, { preloadedState: btcUnitStore, initialRoute: ['/cln'] });
+    await act(async () => jest.advanceTimersByTime(APP_ANIMATION_DURATION * 1000));
+
+    fireEvent.click(screen.getByTestId('send-button'));
+    await waitFor(() => {
+      act(() => fireEvent.change(screen.getByTestId('address-input'), { target: { value: 'lnb12345' } }));
+    });
+    await waitFor(() => {
+      expect(screen.getByText('0.00000200 BTC')).toBeInTheDocument();
+    });
   });
 });
