@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22.x
+          node-version: 25.x
 
       - name: Get version from package.json
         id: package-version
@@ -30,7 +30,7 @@ jobs:
         id: cache-npm-packages
         with:
           path: node_modules
-          key: ${{ runner.os }}-node22-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node25-${{ hashFiles('**/package-lock.json') }}
 
       - name: Install NPM dependencies
         if: steps.cache-npm-packages.outputs.cache-hit != 'true'
