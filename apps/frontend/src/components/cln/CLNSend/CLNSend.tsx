@@ -109,7 +109,7 @@ const CLNSend = (props) => {
             amountChangeHandler({target: {value: (amountmSats / SATS_MSAT).toString()}});
             setDecodeResponse({ 
               description: (decodeRes.offer_description),
-              amount: (formatCurrency(amountmSats, Units.MSATS, uiConfigUnit, false, 0, 'string') + ' Sats')
+              amount: (formatCurrency(amountmSats, Units.MSATS, uiConfigUnit, false, 8, 'string') + ' ' + uiConfigUnit)
             });
           }
         } else {
@@ -123,7 +123,7 @@ const CLNSend = (props) => {
             amountChangeHandler({target: {value: ((decodeRes.amount_msat) / SATS_MSAT).toString()}});
             setDecodeResponse({ 
               description: (decodeRes.description),
-              amount: (formatCurrency((decodeRes.amount_msat || 0), Units.MSATS, uiConfigUnit, false, 0, 'string') + ' Sats')
+              amount: (formatCurrency((decodeRes.amount_msat || 0), Units.MSATS, uiConfigUnit, false, 8, 'string') + ' ' + uiConfigUnit)
             });
           }
         }
