@@ -10,6 +10,11 @@ class JSDOMEnvironment extends TestEnvironment {
         this.global[name] = globalThis[name];
       }
     }
+    // Newer Node.js releases only let Request take an AbortSignal from Node's own
+    // realm, so the abort classes have to come from the same place as Request.
+    for (const name of ['AbortController', 'AbortSignal']) {
+      this.global[name] = globalThis[name];
+    }
   }
 }
 
