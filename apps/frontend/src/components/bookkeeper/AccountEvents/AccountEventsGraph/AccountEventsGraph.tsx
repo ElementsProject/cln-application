@@ -14,11 +14,11 @@ const AccountEventsGraphTooltip = ({ active, payload, unit }: { active?: boolean
     return (
       <div className='bkpr-tooltip p-3'>
         <p><strong>Period: </strong>{payload[0]?.payload?.period_key}</p>
-        <p><strong>Total: </strong>{formatCurrency(total, Units.MSATS, unit, false, 0, 'string')}</p>
+        <p><strong>Total: </strong>{formatCurrency(total, Units.MSATS, unit, false, 8, 'string')}</p>
         <hr />
         {payload.map((entry, index) => (
           <p className='ps-4' key={index} style={{ color: entry.color }}>
-            {entry.name}: {formatCurrency(entry.value, Units.MSATS, unit, false, 0, 'string')}
+            {entry.name}: {formatCurrency(entry.value, Units.MSATS, unit, false, 8, 'string')}
           </p>
         ))}
       </div>
@@ -53,7 +53,7 @@ const AccountEventsGraph = ({periods}: {periods: AccountEventsPeriod[]}) => {
           {periods && periods.length > 0 && (
             <YAxis 
               tickFormatter={(value) => {
-                const formatted = formatCurrency(value, Units.MSATS, uiConfigUnit, false, 0, 'string');
+                const formatted = formatCurrency(value, Units.MSATS, uiConfigUnit, false, 8, 'string');
                 return typeof formatted === 'string' ? formatted : String(formatted);
               }}
             />

@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within, act } from '@testing-library/react'
 import { renderWithProviders } from '../../../../utilities/test-utilities/mockStore';
 import { mockBKPRAccountEvents, mockAppStore } from '../../../../utilities/test-utilities/mockData';
 import AccountEventsTable from './AccountEventsTable';
+import { Units } from '../../../../utilities/constants';
 
 jest.mock('react-perfect-scrollbar', () => ({ children }: any) => <div>{children}</div>);
 
@@ -32,6 +33,18 @@ describe('Account Events Table component ', () => {
     expect(screen.getByText('2025-04-20')).toBeInTheDocument();
     expect(screen.getAllByText('wallet')).toHaveLength(2); //short_channel_id and account
     expect(screen.getByText('n/a')).toBeInTheDocument();
+  });
+
+  it('shows balances with eight decimals when the display unit is BTC', async () => {
+    const btcUnitStore = { ...mockAppStore, root: { ...mockAppStore.root, appConfig: { ...mockAppStore.root.appConfig, uiConfig: { ...mockAppStore.root.appConfig.uiConfig, unit: Units.BTC } } } };
+    await renderWithProviders(<AccountEventsTable periods={mockBKPRAccountEvents.periods} />, {
+      preloadedState: btcUnitStore,
+      initialRoute: ['/bookkeeper/accountevents'],
+      useRouter: false,
+    });
+
+    expect(screen.getByText('1.99999668')).toBeInTheDocument();
+    expect(screen.getAllByText('0.25099668').length).toBeGreaterThan(0);
   });
 
   it('should render all periods as expanded by default', async () => {
