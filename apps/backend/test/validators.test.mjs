@@ -48,5 +48,8 @@ test('invoice rune: only equality restrictions on invoice and listinvoices quali
   assert.equal(isInvoiceOnlyRune(rune([{ alternatives: [alt('invoice')], english: '' }])), false);
   assert.equal(isInvoiceOnlyRune(rune([{ alternatives: [alt('invoice'), alt('listinvoices'), alt('pay')], english: '' }])), false);
   assert.equal(isInvoiceOnlyRune(rune([{ alternatives: [alt('invoice'), alt('listinvoices')], english: '' }], { blacklisted: true })), false);
+  // A non-method alternative in the same restriction would let any method through
+  assert.equal(isInvoiceOnlyRune(rune([{ alternatives: [alt('invoice'), alt('listinvoices'), alt('60', '<', 'rate')], english: '' }])), false);
+  assert.equal(isInvoiceOnlyRune(rune([{ alternatives: [alt('invoice'), alt('listinvoices'), alt('', '#', 'For POS')], english: '' }])), false);
   assert.equal(isInvoiceOnlyRune(rune([])), false);
 });

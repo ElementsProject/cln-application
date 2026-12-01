@@ -43,18 +43,19 @@ const INVOICE_RUNE_METHODS = ['invoice', 'listinvoices'];
 // would also accept "method/invoice" (any method except invoice).
 export function isInvoiceOnlyRune(rune: Rune): boolean {
   if (rune.blacklisted) return false;
-  // Restrictions are ANDed, so every restriction that names a method must allow both methods
+  // Restrictions are ANDed, so every restriction that names a method must allow both methods.
+  // Alternatives are ORed, so such a restriction must hold nothing but those two methods.
   const methodRestrictions = rune.restrictions
-    .map(restriction =>
-      restriction.alternatives.filter(alternative => alternative.fieldname === 'method'),
-    )
-    .filter(alternatives => alternatives.length > 0);
+    .map(restriction => restriction.alternatives)
+    .filter(alternatives => alternatives.some(alternative => alternative.fieldname === 'method'));
   if (methodRestrictions.length === 0) return false;
   return methodRestrictions.every(
     alternatives =>
       alternatives.every(
         alternative =>
-          alternative.condition === '=' && INVOICE_RUNE_METHODS.includes(alternative.value),
+          alternative.fieldname === 'method' &&
+          alternative.condition === '=' &&
+          INVOICE_RUNE_METHODS.includes(alternative.value),
       ) &&
       INVOICE_RUNE_METHODS.every(method =>
         alternatives.some(alternative => alternative.value === method),
