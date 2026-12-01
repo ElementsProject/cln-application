@@ -49,7 +49,7 @@ const PaymentHeader = ({ payment }) => {
                 Units.MSATS,
                 uiConfigUnit,
                 false,
-                0,
+                8,
                 'string',
               )
               : 0}
