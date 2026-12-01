@@ -45,7 +45,7 @@ const WithdrawHeader = ({ withdraw }) => {
                   Units.MSATS,
                   uiConfigUnit,
                   false,
-                  0,
+                  8,
                   'string',
                 )}
             </span>
