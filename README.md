@@ -25,7 +25,7 @@
 
 # Prerequisites
 * Functioning and synced Bitcoin & Core lightning node.
-* Node.js (v25 recommended; v20.19 or higher, or v22.12 or higher, also work), which can be downloaded [here](https://nodejs.org/en/download/)
+* Node.js (v22 LTS recommended; v20.19 or higher, or v22.12 or higher, is required), which can be downloaded [here](https://nodejs.org/en/download/)
 * Recommended Browsers: Chrome, Firefox, MS Edge
 
 ---
