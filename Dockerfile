@@ -1,5 +1,5 @@
 # Build Stage
-FROM node:25-bookworm@sha256:78839ac448c23517f8eab2e8f7943d9b4f73979eb7f8bed2c73dbf72ff869e7b AS cln-app-builder
+FROM node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e AS cln-app-builder
 
 # Install system dependencies (native modules pulled in by the test tooling)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -31,7 +31,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 # Final image
-FROM node:25-bookworm-slim@sha256:81db02c4b671288a03915da9534dbd54f96d0e7c24d80ccc54f5b36b2e684370 AS cln-app-final
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS cln-app-final
 
 # Install jq and socat for scripts/entrypoint.sh
 RUN apt-get update && apt-get install -y --no-install-recommends jq socat \
