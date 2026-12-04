@@ -101,10 +101,12 @@ if [ "$EXISTING_PUBKEY" != "LIGHTNING_PUBKEY=\"$LIGHTNING_PUBKEY\"" ] ||
   # Pubkey changed or missing rune; rewrite new data on the file.
   echo "Pubkey mismatched or missing rune; generating a new rune."
   cat /dev/null > "$LIGHTNING_VARS_FILE"
+  chmod 600 "$LIGHTNING_VARS_FILE"
   echo "LIGHTNING_PUBKEY=\"$LIGHTNING_PUBKEY\"" >> "$LIGHTNING_VARS_FILE"
   generate_new_rune
 else
   echo "Pubkey matches with existing pubkey."
+  chmod 600 "$LIGHTNING_VARS_FILE"
 fi
 
 exec "$@"
