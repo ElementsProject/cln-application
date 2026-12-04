@@ -89,9 +89,9 @@ export class AuthController {
       const config = JSON.parse(fs.readFileSync(APP_CONSTANTS.APP_CONFIG_FILE, 'utf-8'));
       const passwordAlreadySet = typeof config.password === 'string' && config.password !== '';
       if (!passwordAlreadySet) {
-        // Before a password exists, only accept the request from the server's own address so a
-        // DNS-rebinding page on some other domain cannot claim the install
-        const host = String(req.hostname || '').replace(/^\[|\]$/g, '');
+        const host = String(req.headers.host || '')
+          .replace(/:\d+$/, '')
+          .replace(/^\[|\]$/g, '');
         const firstRunHostOk =
           host === 'localhost' ||
           net.isIP(host) !== 0 ||
