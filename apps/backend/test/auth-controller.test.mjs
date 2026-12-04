@@ -22,9 +22,10 @@ function fakeResponse() {
   return res;
 }
 
-async function call(handler, { body = {}, cookies = {}, hostname = 'localhost' } = {}) {
+async function call(handler, { body = {}, cookies = {}, hostname = 'localhost', forwardedHost } = {}) {
   const res = fakeResponse();
-  await handler({ body, cookies, hostname, originalUrl: '/test' }, res, () => {});
+  const req = { body, cookies, headers: { host: hostname }, hostname: forwardedHost || hostname, originalUrl: '/test' };
+  await handler(req, res, () => {});
   return res;
 }
 
@@ -92,12 +93,15 @@ test('first-run reset is accepted only from the server address', async () => {
     assert.equal(res.statusCode, 403, hostname);
     assert.equal(JSON.parse(readFileSync(process.env.APP_CONFIG_FILE, 'utf8')).password, '');
   }
-  for (const hostname of ['127.0.0.1', '[::1]', '192.168.1.20', 'umbrel.local', 'abc.onion', process.env.APP_HOST || 'localhost']) {
+  writeConfig('');
+  const forwarded = await call(controller.resetPassword, { body: { newPassword: 'first-password' }, hostname: 'evil.example.com:2103', forwardedHost: 'localhost' });
+  assert.equal(forwarded.statusCode, 403);
+  assert.equal(JSON.parse(readFileSync(process.env.APP_CONFIG_FILE, 'utf8')).password, '');
+  for (const hostname of ['127.0.0.1', '127.0.0.1:2103', '[::1]', '[::1]:2103', '192.168.1.20', 'umbrel.local', 'umbrel.local:2103', 'abc.onion', process.env.APP_HOST || 'localhost']) {
     writeConfig('');
     const res = await call(controller.resetPassword, { body: { newPassword: 'first-password' }, hostname });
     assert.equal(res.statusCode, 201, hostname);
   }
-  // Once a password exists the hostname no longer matters
   writeConfig(await hashPassword('secret-one'));
   const token = createSessionToken();
   const res = await call(controller.resetPassword, { body: { currPassword: 'secret-one', newPassword: 'secret-two' }, cookies: { token }, hostname: 'evil.example.com' });
