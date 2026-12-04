@@ -114,3 +114,28 @@ test('logout revokes the session it was called with', async () => {
   const after = await call(controller.isUserAuthenticated, { body: { returnResponse: true }, cookies: { token } });
   assert.equal(after.body.isAuthenticated, false);
 });
+
+test('a login that overlaps a password change is refused', async () => {
+  const changed = await hashPassword('secret-two');
+  for (const stored of [await hashPassword('secret-one'), 'secret-one']) {
+    writeConfig(stored);
+    const pending = call(controller.userLogin, { body: { password: 'secret-one' } });
+    writeConfig(changed);
+    const res = await pending;
+    assert.equal(res.statusCode, 401);
+    assert.equal(res.cookies.token, undefined);
+    assert.equal(JSON.parse(readFileSync(process.env.APP_CONFIG_FILE, 'utf8')).password, changed);
+  }
+});
+
+test('a reset that overlaps another password change is refused', async () => {
+  const changed = await hashPassword('secret-two');
+  writeConfig(await hashPassword('secret-one'));
+  const token = createSessionToken();
+  const pending = call(controller.resetPassword, { body: { currPassword: 'secret-one', newPassword: 'secret-three' }, cookies: { token } });
+  writeConfig(changed);
+  const res = await pending;
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.cookies.token, undefined);
+  assert.equal(JSON.parse(readFileSync(process.env.APP_CONFIG_FILE, 'utf8')).password, changed);
+});
