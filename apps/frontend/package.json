@@ -1,6 +1,6 @@
 {
   "name": "cln-application-frontend",
-  "version": "26.12.1",
+  "version": "26.12.2",
   "description": "Core lightning application frontend",
   "private": true,
   "license": "MIT",
