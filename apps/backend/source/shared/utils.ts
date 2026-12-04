@@ -154,10 +154,30 @@ export async function verifyPassword(password: string) {
       if (!ok) {
         return 'Incorrect password';
       }
+      let upgraded = '';
       if (needsUpgrade) {
         try {
-          config.password = await hashPassword(password);
-          fs.writeFileSync(APP_CONSTANTS.APP_CONFIG_FILE, JSON.stringify(config, null, 2), 'utf-8');
+          upgraded = await hashPassword(password);
+        } catch (upgradeError: any) {
+          logger.warn(
+            'Could not upgrade stored password: ' + (upgradeError?.message || upgradeError),
+          );
+        }
+      }
+      // The hashes above are computed off the event loop, so read the file again and accept the
+      // result only when the stored password is still the one that was verified
+      const current = JSON.parse(fs.readFileSync(APP_CONSTANTS.APP_CONFIG_FILE, 'utf-8'));
+      if (current.password !== config.password) {
+        return 'Incorrect password';
+      }
+      if (upgraded) {
+        try {
+          current.password = upgraded;
+          fs.writeFileSync(
+            APP_CONSTANTS.APP_CONFIG_FILE,
+            JSON.stringify(current, null, 2),
+            'utf-8',
+          );
           logger.info('Stored password upgraded to scrypt');
         } catch (upgradeError: any) {
           logger.warn(

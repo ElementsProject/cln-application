@@ -126,8 +126,18 @@ export class AuthController {
         }
       }
 
-      config.password = await hashPassword(newPassword);
-      fs.writeFileSync(APP_CONSTANTS.APP_CONFIG_FILE, JSON.stringify(config, null, 2), 'utf-8');
+      const newHash = await hashPassword(newPassword);
+      const current = JSON.parse(fs.readFileSync(APP_CONSTANTS.APP_CONFIG_FILE, 'utf-8'));
+      if (current.password !== config.password) {
+        return handleError(
+          new AuthError(HttpStatusCode.CONFLICT, 'Password was changed by another request'),
+          req,
+          res,
+          next,
+        );
+      }
+      current.password = newHash;
+      fs.writeFileSync(APP_CONSTANTS.APP_CONFIG_FILE, JSON.stringify(current, null, 2), 'utf-8');
       revokeAllSessions();
       res.cookie('token', createSessionToken(), SESSION_COOKIE_OPTIONS);
       return res.status(201).json({ isAuthenticated: true, isValidPassword: isValidPassword() });
