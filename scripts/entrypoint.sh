@@ -67,10 +67,11 @@ generate_new_rune() {
   fi
 }
 
-# Read existing pubkey
+# Read existing pubkey and rune by key, the same way the backend reads this file:
+# any line order, optional quotes, surrounding whitespace and CR ignored
 if [ -f "$LIGHTNING_VARS_FILE" ]; then
-  EXISTING_PUBKEY=$(head -n1 "$LIGHTNING_VARS_FILE")
-  EXISTING_RUNE=$(sed -n "2p" "$LIGHTNING_VARS_FILE")
+  EXISTING_PUBKEY=$(sed -n 's/^[[:space:]]*LIGHTNING_PUBKEY=//p' "$LIGHTNING_VARS_FILE" | tail -n1 | sed 's/[[:space:]]*$//; s/^"//; s/"$//')
+  EXISTING_RUNE=$(sed -n 's/^[[:space:]]*LIGHTNING_RUNE=//p' "$LIGHTNING_VARS_FILE" | tail -n1 | sed 's/[[:space:]]*$//; s/^"//; s/"$//')
   echo "Found existing commando config at $LIGHTNING_VARS_FILE"
 fi
 
@@ -94,10 +95,9 @@ LIGHTNING_PUBKEY="$(jq -n "$GETINFO_RESPONSE" | jq -r '.result.id')"
 echo "Node pubkey: $LIGHTNING_PUBKEY"
 
 # Compare existing pubkey with current
-if [ "$EXISTING_PUBKEY" != "LIGHTNING_PUBKEY=\"$LIGHTNING_PUBKEY\"" ] ||
-  [ "$EXISTING_RUNE" = "" ] || 
-  [ "$EXISTING_RUNE" = "LIGHTNING_RUNE=\"\"" ] ||
-  [ "$EXISTING_RUNE" = "LIGHTNING_RUNE=\"null\"" ]; then
+if [ "$EXISTING_PUBKEY" != "$LIGHTNING_PUBKEY" ] ||
+  [ "$EXISTING_RUNE" = "" ] ||
+  [ "$EXISTING_RUNE" = "null" ]; then
   # Pubkey changed or missing rune; rewrite new data on the file.
   echo "Pubkey mismatched or missing rune; generating a new rune."
   cat /dev/null > "$LIGHTNING_VARS_FILE"
