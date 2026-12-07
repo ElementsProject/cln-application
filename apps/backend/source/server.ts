@@ -40,7 +40,7 @@ export const server: http.Server = NATIVE_TLS
 
 const APP_PORT = normalizePort(process.env.APP_PORT || '2103');
 const APP_HOST = process.env.APP_HOST || 'localhost';
-const APP_PROTOCOL = process.env.APP_PROTOCOL || 'http';
+const APP_PROTOCOL = APP_CONSTANTS.APP_PROTOCOL;
 
 const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '::1', '[::1]'];
 export function isLoopbackHost(host: string) {
@@ -48,12 +48,6 @@ export function isLoopbackHost(host: string) {
 }
 
 function logTransportWarnings() {
-  if (NATIVE_TLS && APP_PROTOCOL !== 'https') {
-    logger.warn(
-      'APP_TLS_KEY_FILE and APP_TLS_CERT_FILE are set but APP_PROTOCOL is not https. ' +
-        'Set APP_PROTOCOL=https so cookies are marked Secure and HSTS is sent.',
-    );
-  }
   if (APP_PROTOCOL === 'http' && !isLoopbackHost(APP_HOST)) {
     logger.warn(
       `The application is served over plain HTTP on ${APP_HOST}:${APP_PORT}. ` +
