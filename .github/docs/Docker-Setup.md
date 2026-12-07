@@ -72,6 +72,8 @@ docker run -d \
   ghcr.io/elementsproject/cln-application:25.07.2 npm run start
 ```
 
+**Note:** With an empty `password`, the first visitor to the application sets it. `-p 2103:2103` publishes the port on every network interface of the host, so open the application and set the password straight after the first start. To keep the port local until then, publish it with `-p 127.0.0.1:2103:2103` instead.
+
 ### Access the Application
 
 Once the container is running, open your web browser and navigate to: **http://localhost:2103**
