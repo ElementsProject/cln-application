@@ -58,7 +58,7 @@
 
       # cln-application Values
       - APP_SINGLE_SIGN_ON: DANGEROUS. Disables the application's own login entirely; every request is treated as authenticated. Only for platforms whose proxy authenticates users before traffic reaches this app (valid values: true/false, default: false)
-      - APP_PROTOCOL: Protocol the browser uses to reach the application; `https` marks cookies Secure and sends HSTS, so only set it when TLS is really in front (valid values: http/https, default: `http`)
+      - APP_PROTOCOL: Protocol the browser uses to reach the application; `https` marks cookies Secure and sends HSTS, so only set it when TLS is really in front; always `https` when APP_TLS_KEY_FILE and APP_TLS_CERT_FILE are set (valid values: http/https, default: `http`)
       - APP_HOST: Hostname/IP address of cln-application's container (default: `localhost`)
       - APP_PORT: Port on which this application should be served (default: `2103`)
       - APP_TRUST_PROXY: Which upstream proxies may set X-Forwarded-* headers; passed to Express `trust proxy` (valid values: false/true/hop count/comma separated addresses or subnets such as `loopback, 10.0.0.0/8`; default: `false`)
@@ -110,7 +110,7 @@
 
       - **Reverse proxy (recommended):** put nginx, your platform's proxy, etc. in front of the app, terminate TLS there and set `APP_PROTOCOL=https`.
 
-      - **Native HTTPS:** set `APP_TLS_KEY_FILE` and `APP_TLS_CERT_FILE` to a PEM key and certificate and set `APP_PROTOCOL=https`. The server then serves TLS itself.
+      - **Native HTTPS:** set `APP_TLS_KEY_FILE` and `APP_TLS_CERT_FILE` to a PEM key and certificate. The server then serves TLS itself and treats `APP_PROTOCOL` as `https`, whatever it is set to.
       
       - **Loopback only:** keep `APP_HOST=localhost` and reach the UI through an SSH tunnel or VPN.
 
