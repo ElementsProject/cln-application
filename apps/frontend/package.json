@@ -17,7 +17,7 @@
     "@reduxjs/toolkit": "2.16.0",
     "axios": "1.21.1",
     "bootstrap": "5.3.9",
-    "copy-to-clipboard": "3.3.3",
+    "copy-to-clipboard": "4.0.2",
     "crypto-js": "4.2.0",
     "framer-motion": "13.4.4",
     "moment": "2.31.0",
