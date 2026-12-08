@@ -19,7 +19,7 @@
     "bootstrap": "5.3.9",
     "copy-to-clipboard": "3.3.3",
     "crypto-js": "4.2.0",
-    "framer-motion": "13.4.4",
+    "framer-motion": "15.0.1",
     "moment": "2.31.0",
     "qrcode.react": "4.2.0",
     "react": "19.3.1",
